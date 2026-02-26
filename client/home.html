@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Control System</title>
+</head>
+<body>
+    <h2>Stock Overview</h2>
+    <button onclick="fetchProducts()">Reload</button>
+    
+    <table border="1" id="dataTable">
+        <tr>
+            <th>Product Name</th>
+            <th>Stock</th>
+            <th>Minimum Level</th>
+        </tr>
+    </table>
+
+<script>
+async function fetchProducts() {
+    const responseData = await fetch('http://localhost:6000/api/products');
+    const productData = await responseData.json();
+    
+    const tableRef = document.getElementById('dataTable');
+    
+    tableRef.innerHTML = `
+        <tr>
+            <th>Product Name</th>
+            <th>Stock</th>
+            <th>Minimum Level</th>
+        </tr>
+    `;
+    
+    productData.forEach(prod => {
+        tableRef.innerHTML += `
+            <tr>
+                <td>${prod.productTitle}</td>
+                <td>${prod.stockCount}</td>
+                <td>${prod.minimumLevel}</td>
+            </tr>
+        `;
+    });
+}
+</script>
+</body>
+</html>
