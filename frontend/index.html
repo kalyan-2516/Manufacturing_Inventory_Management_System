@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manufacturing Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Manufacturing Inventory</h1>
+
+  <div class="card">
+    <h2>Add / Update Item</h2>
+    <form id="inventoryForm">
+      <input type="hidden" id="itemId">
+
+      <input type="text" id="name" placeholder="Item Name" required>
+      <input type="text" id="category" placeholder="Category" required>
+      <input type="number" id="quantity" placeholder="Quantity" required>
+      <input type="number" id="threshold" placeholder="Threshold" required>
+      <input type="text" id="supplier" placeholder="Supplier">
+
+      <button type="submit">Save Item</button>
+    </form>
+  </div>
+
+<div class="card">
+  <h2>Inventory List</h2>
+
+  <div style="margin-bottom:10px;">
+    Show
+    <select id="recordsPerPage">
+      <option value="5">5</option>
+      <option value="10" selected>10</option>
+      <option value="20">20</option>
+      <option value="50">50</option>
+    </select>
+    entries
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Qty</th>
+          <th>Threshold</th>
+          <th>Supplier</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryTable"></tbody>
+    </table>
+  </div>
+</div>
+
+  <div class="card">
+    <h2>Inventory Insights</h2>
+    <div id="insights"></div>
+  </div>
+
+  <div class="card">
+  <h2>Stock Analytics</h2>
+  <canvas id="stockChart"></canvas>
+</div>
+<div class="card">
+  <h2>Low Stock Alerts</h2>
+  <ul id="alertList"></ul>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
